@@ -49,6 +49,10 @@ public class Contenedor extends ElementoEnvio {
 
     String ciudadContenedor = this.getCiudadDestino();
     String ciudadDestinoElemento = el.getCiudadDestino();
+    // un elemento sin ciudad (contenedor vacío) no se agrega
+    if (ciudadDestinoElemento == null) {
+      return;
+    }
 
     // se agrega si la ciudad del contenedor
     // coincide con la del elemento
