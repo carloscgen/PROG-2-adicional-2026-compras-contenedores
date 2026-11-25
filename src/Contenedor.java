@@ -2,10 +2,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Contenedor extends ElementoEnvio {
-  private  List<ElementoEnvio> elementos;
+  private List<ElementoEnvio> elementos;
 
   public Contenedor() {
     this.elementos = new ArrayList<>();
+  }
+
+  public List<ElementoEnvio> getElementoEnvios() {
+    return new ArrayList<>(this.elementos);
   }
 
   public String getCiudadDestino() {
@@ -38,12 +42,17 @@ public class Contenedor extends ElementoEnvio {
   }
 
   public void agregarElemento(ElementoEnvio el) {
+    if (elementos.isEmpty()) {
+      elementos.add(el);
+      return;
+    }
+
     String ciudadContenedor = this.getCiudadDestino();
     String ciudadDestinoElemento = el.getCiudadDestino();
 
-    // se agrega si la ciudad del contenedor no está determinada, o si coincide con
-    // la del elemento
-    if (ciudadContenedor == null || (ciudadContenedor.equals(ciudadDestinoElemento))) {
+    // se agrega si la ciudad del contenedor
+    // coincide con la del elemento
+    if ((ciudadContenedor.equals(ciudadDestinoElemento))) {
       elementos.add(el);
     }
   }
@@ -63,24 +72,24 @@ public class Contenedor extends ElementoEnvio {
 
   public ElementoEnvio getCopia() {
 
-    Contenedor cc = crearCopiaVacia();
+    Contenedor contenedorVacio = crearCopiaVacia();
 
     for (ElementoEnvio elementoEnvio : elementos) {
-      cc.agregarElemento(elementoEnvio.getCopia());
+      contenedorVacio.agregarElemento(elementoEnvio.getCopia());
     }
-    return cc;
+    return contenedorVacio;
   }
 
   public ElementoEnvio getCopia(Condicion c) {
-    Contenedor con = crearCopiaVacia();
+    Contenedor contenedorVacio = crearCopiaVacia();
     for (ElementoEnvio el : elementos) {
       ElementoEnvio elementoCopia = el.getCopia(c);
       if (elementoCopia != null) {
-        con.agregarElemento(elementoCopia);
+        contenedorVacio.agregarElemento(elementoCopia);
       }
     }
-    if (!con.elementos.isEmpty()) {
-      return con;
+    if (!contenedorVacio.elementos.isEmpty()) {
+      return contenedorVacio;
     }
     return null;
   }

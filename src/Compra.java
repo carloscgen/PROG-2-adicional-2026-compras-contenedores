@@ -9,7 +9,7 @@ public class Compra extends ElementoEnvio {
   private double distancia;
 
   public Compra(Destinatario des, double tiempoEstimadoEntrega, double distancia) {
-    this.destinatario = des;
+    this.destinatario = des.getCopia();
     this.tiempoEstimadoEntrega = tiempoEstimadoEntrega;
     this.distancia = distancia;
     this.ids = new ArrayList<>();
