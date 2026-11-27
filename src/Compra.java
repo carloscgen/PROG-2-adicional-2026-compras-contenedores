@@ -86,7 +86,8 @@ public class Compra extends ElementoEnvio {
 
   public ElementoEnvio getCopia() {
     Compra nuevaCompra = crearCopiaInicial();
-    agregarInfo(nuevaCompra);
+    nuevaCompra.ids = getCopiaIds(); // o c.ids = new ArrayList<>(this.ids);
+    nuevaCompra.entregado = this.estaEntregado(); // o c.entregado = this.entregado;
     return nuevaCompra;
   }
 
