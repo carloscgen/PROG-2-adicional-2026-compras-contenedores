@@ -23,9 +23,14 @@ public class Contenedor extends ElementoEnvio {
   public double getTiempoEstimadoEntrega() {
     double tiempoTotal = 0;
 
+    if (elementos.isEmpty())
+      return tiempoTotal;
+
+    tiempoTotal = elementos.get(0).getTiempoEstimadoEntrega();
     for (ElementoEnvio elementoEnvio : elementos) {
-      if (elementoEnvio.getTiempoEstimadoEntrega() > tiempoTotal) {
-        tiempoTotal = elementoEnvio.getTiempoEstimadoEntrega();
+      double tiempoElemento = elementoEnvio.getTiempoEstimadoEntrega();
+      if (tiempoElemento > tiempoTotal) {
+        tiempoTotal = tiempoElemento;
 
       }
     }
@@ -42,21 +47,10 @@ public class Contenedor extends ElementoEnvio {
   }
 
   public void agregarElemento(ElementoEnvio el) {
-    if (elementos.isEmpty()) {
-      elementos.add(el);
-      return;
-    }
-
     String ciudadContenedor = this.getCiudadDestino();
     String ciudadDestinoElemento = el.getCiudadDestino();
-    // un elemento sin ciudad (contenedor vacío) no se agrega
-    if (ciudadDestinoElemento == null) {
-      return;
-    }
 
-    // se agrega si la ciudad del contenedor
-    // coincide con la del elemento
-    if ((ciudadContenedor.equals(ciudadDestinoElemento))) {
+    if ((ciudadContenedor == null) || (ciudadContenedor.equals(ciudadDestinoElemento))) {
       elementos.add(el);
     }
   }
